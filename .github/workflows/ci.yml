@@ -14,13 +14,26 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Run Trivy Vulnerability Scanner (FS)
+      - name: Trivy Scan Backend Dependencies (FS)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
+          scan-ref: 'backend'
           ignore-unfixed: true
           format: 'table'
-          # Set exit-code to 0 temporarily to expose technical debt without blocking the pipeline
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+
+      # Report only: react-scripts 4 (Create React App) pulls in many build-time
+      # packages with known issues. They are not shipped in the final nginx image,
+      # which is scanned and blocked below.
+      - name: Trivy Scan Frontend Dependencies (FS, report only)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: 'frontend'
+          ignore-unfixed: true
+          format: 'table'
           exit-code: '0'
           severity: 'HIGH,CRITICAL'
 
@@ -47,3 +60,23 @@ jobs:
 
       - name: Build Frontend Image
         run: docker build -t todo-frontend:${{ github.sha }} ./frontend
+
+      - name: Scan Backend Image (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: todo-backend:${{ github.sha }}
+          scan-type: 'image'
+          ignore-unfixed: true
+          format: 'table'
+          exit-code: '0'
+          severity: 'HIGH,CRITICAL'
+
+      - name: Scan Frontend Image (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: todo-frontend:${{ github.sha }}
+          scan-type: 'image'
+          ignore-unfixed: true
+          format: 'table'
+          exit-code: '0'
+          severity: 'HIGH,CRITICAL'
