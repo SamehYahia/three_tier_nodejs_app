@@ -20,8 +20,8 @@ jobs:
           scan-type: 'fs'
           ignore-unfixed: true
           format: 'table'
-          # Set exit-code to 0 temporarily to expose technical debt without blocking the pipeline
-          exit-code: '0'
+          # Fail the pipeline on HIGH/CRITICAL findings that have a fix available
+          exit-code: '1'
           severity: 'HIGH,CRITICAL'
 
       - name: Lint Backend Dockerfile
@@ -47,3 +47,23 @@ jobs:
 
       - name: Build Frontend Image
         run: docker build -t todo-frontend:${{ github.sha }} ./frontend
+
+      - name: Scan Backend Image (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: todo-backend:${{ github.sha }}
+          scan-type: 'image'
+          ignore-unfixed: true
+          format: 'table'
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+
+      - name: Scan Frontend Image (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: todo-frontend:${{ github.sha }}
+          scan-type: 'image'
+          ignore-unfixed: true
+          format: 'table'
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
