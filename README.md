@@ -11,7 +11,7 @@ A production-oriented DevOps modernization of a legacy **3-Tier Todo Application
 
 This project demonstrates the complete transformation of a traditional application into a containerized, security-hardened, and Kubernetes-orchestrated environment.
 
-The implementation focuses on **Infrastructure Reliability, Container Security, Shift-Left CI/CD, High Availability, Persistent Storage, and Zero-Downtime Rolling Updates**.
+The implementation focuses on **Infrastructure Reliability, Container Security, Shift-Left CI/CD, Self-Healing, Persistent Storage, and Zero-Downtime Rolling Updates**.
 
 The project is being developed incrementally, with local Kubernetes deployment completed and AWS EKS migration planned as the next phase.
 
@@ -38,7 +38,7 @@ The project is being developed incrementally, with local Kubernetes deployment c
     - [✅ Phase 2: Production-Grade Kubernetes Orchestration](#-phase-2-production-grade-kubernetes-orchestration)
       - [1. Multi-Node Kubernetes Cluster](#1-multi-node-kubernetes-cluster)
       - [2. Persistent Database Architecture](#2-persistent-database-architecture)
-      - [3. High Availability \& Self-Healing](#3-high-availability--self-healing)
+      - [3. Self-Healing \& Multiple Replicas](#3-self-healing--multiple-replicas)
       - [4. Security \& Network Isolation](#4-security--network-isolation)
       - [5. Ingress \& External Access](#5-ingress--external-access)
       - [6. Zero-Downtime Rolling Updates](#6-zero-downtime-rolling-updates)
@@ -290,7 +290,7 @@ Implementation includes:
 
 Unlike stateless application workloads, databases require stable identities and persistent storage. StatefulSets provide these capabilities.
 
-#### 3. High Availability & Self-Healing
+#### 3. Self-Healing & Multiple Replicas
 
 Deployed frontend and backend using Kubernetes Deployments.
 
@@ -307,6 +307,8 @@ Implemented:
 - Readiness probes for traffic eligibility.
 - Kubernetes self-healing and Pod replacement.
 - Service-based load distribution.
+
+This is a single local cluster (Minikube) with one MongoDB replica, so it is not a highly available setup. The replicas and probes give self-healing and rolling updates, not protection against node or database failure.
 
 #### 4. Security & Network Isolation
 
