@@ -68,7 +68,7 @@ jobs:
           scan-type: 'image'
           ignore-unfixed: true
           format: 'table'
-          exit-code: '0'
+          exit-code: '1'
           severity: 'HIGH,CRITICAL'
 
       - name: Scan Frontend Image (Trivy)
@@ -78,5 +78,5 @@ jobs:
           scan-type: 'image'
           ignore-unfixed: true
           format: 'table'
-          exit-code: '0'
+          exit-code: '1'
           severity: 'HIGH,CRITICAL'
