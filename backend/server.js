@@ -12,10 +12,7 @@ main().catch((err) => {
 });
 
 async function main() {
-  await mongoose.connect(mongoUri, {
-    useUnifiedTopology: true,
-    useNewUrlParser: true,
-  });
+  await mongoose.connect(mongoUri);
 
   const app = express();
   app.use(cors());
