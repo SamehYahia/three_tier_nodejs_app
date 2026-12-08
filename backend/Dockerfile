@@ -1,5 +1,5 @@
 # Stage 1: Install production dependencies
-FROM node:20-alpine3.20 AS deps
+FROM node:22-alpine3.23 AS deps
 
 WORKDIR /app
 
@@ -8,10 +8,13 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 # Stage 2: Hardened production runtime
-FROM node:20-alpine3.20 AS runtime
+FROM node:22-alpine3.23 AS runtime
 
 # Install dumb-init for proper PID 1 signal forwarding and remove npm/corepack to reduce attack surface
-RUN apk add --no-cache dumb-init=1.2.5-r3 && \
+# Apply pending Alpine security fixes on top of the base image
+# hadolint ignore=DL3017
+RUN apk upgrade --no-cache && \
+    apk add --no-cache dumb-init=1.2.5-r3 && \
     rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 ENV NODE_ENV=production
